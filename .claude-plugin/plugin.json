@@ -1,9 +1,10 @@
 {
   "name": "quota-watch",
-  "version": "0.1.2",
-  "description": "Antigravity (agy), Claude plani ve ChatGPT (Codex) kotalarini istem satirinin ustundeki tek satirda canli gosterir; /kota ile aninda yeniler.",
+  "version": "0.2.12",
+  "description": "Antigravity (agy), Claude plani, ChatGPT (Codex) ve GLM (Z.ai) kotalarini, ayrica DeepSeek bakiyesini istem satirinin ustundeki ince bantta canli gosterir; /kota ile aninda yeniler.",
   "author": { "name": "hytztrk-ux" },
   "repository": "https://github.com/hytztrk-ux/claude-quota-watch",
   "license": "MIT",
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "network": { "hosts": ["api.deepseek.com", "api.z.ai", "open.bigmodel.cn"] }
 }
