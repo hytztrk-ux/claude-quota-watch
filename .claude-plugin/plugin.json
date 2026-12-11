@@ -1,0 +1,9 @@
+{
+  "name": "quota-watch",
+  "version": "0.1.2",
+  "description": "Antigravity (agy), Claude plani ve ChatGPT (Codex) kotalarini istem satirinin ustundeki tek satirda canli gosterir; /kota ile aninda yeniler.",
+  "author": { "name": "hytztrk-ux" },
+  "repository": "https://github.com/hytztrk-ux/claude-quota-watch",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

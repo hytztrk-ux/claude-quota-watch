@@ -1,0 +1,6 @@
+{
+  "name": "claude-quota-watch",
+  "description": "Quota band for Claude Code: Antigravity, Claude plan and ChatGPT (Codex) usage above the prompt.",
+  "owner": { "name": "hytztrk-ux" },
+  "plugins": [ { "name": "quota-watch", "source": "./", "description": "Live quota row above the prompt: Antigravity (agy), Claude plan and ChatGPT (Codex) usage." } ]
+}
