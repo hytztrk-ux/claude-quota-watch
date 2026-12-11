@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="120" viewBox="0 0 1300 120" role="img" aria-labelledby="t d">
+  <title id="t">quota-watch band, wide layout</title>
+  <desc id="d">Illustration of the band above the Claude Code prompt in the desktop app: AGY, Claude, GPT and GLM with session and week percentages and a bar under each figure, and the DeepSeek balance at the right end. The figures are examples.</desc>
+  <rect x="1" y="1" width="1298" height="118" rx="14" fill="#1b1f27" stroke="#2f3a47" stroke-width="2"/>
+  <g font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17">
+    <text x="28"  y="44" font-weight="700" fill="#f1f4f8">AGY</text>
+    <text x="80"  y="44" fill="#c4ccd6">oturum %11</text>
+    <text x="186" y="44" fill="#c4ccd6">hafta %59</text>
+
+    <text x="300" y="44" font-weight="700" fill="#f1f4f8">Claude</text>
+    <text x="374" y="44" fill="#c4ccd6">oturum %24</text>
+    <text x="480" y="44" font-weight="700" fill="#E5484D">hafta %90</text>
+
+    <text x="594" y="44" font-weight="700" fill="#f1f4f8">GPT</text>
+    <text x="644" y="44" fill="#c4ccd6">oturum %3</text>
+    <text x="742" y="44" fill="#c4ccd6">hafta %22</text>
+
+    <text x="852" y="44" font-weight="700" fill="#f1f4f8">GLM</text>
+    <text x="904" y="44" fill="#c4ccd6">oturum %12</text>
+    <text x="1010" y="44" fill="#c4ccd6">hafta %40</text>
+
+    <text x="1118" y="44" font-weight="700" fill="#f1f4f8">DeepSeek</text>
+    <text x="1206" y="44" font-weight="700" fill="#4D6BFE">$4.20</text>
+  </g>
+  <g stroke-linecap="round" stroke-width="5">
+    <line x1="80"   y1="60" x2="152"  y2="60" stroke="#323946"/><line x1="80"   y1="60" x2="88"   y2="60" stroke="#4285F4"/>
+    <line x1="186"  y1="60" x2="258"  y2="60" stroke="#323946"/><line x1="186"  y1="60" x2="228"  y2="60" stroke="#4285F4"/>
+    <line x1="374"  y1="60" x2="446"  y2="60" stroke="#323946"/><line x1="374"  y1="60" x2="391"  y2="60" stroke="#D97757"/>
+    <line x1="480"  y1="60" x2="552"  y2="60" stroke="#323946"/><line x1="480"  y1="60" x2="545"  y2="60" stroke="#E5484D"/>
+    <line x1="644"  y1="60" x2="716"  y2="60" stroke="#323946"/><line x1="644"  y1="60" x2="646"  y2="60" stroke="#10A37F"/>
+    <line x1="742"  y1="60" x2="814"  y2="60" stroke="#323946"/><line x1="742"  y1="60" x2="758"  y2="60" stroke="#10A37F"/>
+    <line x1="904"  y1="60" x2="976"  y2="60" stroke="#323946"/><line x1="904"  y1="60" x2="913"  y2="60" stroke="#f1f4f8"/>
+    <line x1="1010" y1="60" x2="1082" y2="60" stroke="#323946"/><line x1="1010" y1="60" x2="1039" y2="60" stroke="#f1f4f8"/>
+  </g>
+  <rect x="28" y="84" width="1244" height="24" rx="6" fill="#232833"/>
+  <text x="40" y="101" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#6f7b8a">&gt; prompt</text>
+</svg>

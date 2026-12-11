@@ -1,210 +1,60 @@
-# claude-quota-watch
+<p align="center">
+  <img src="assets/banner.svg" alt="claude-quota-watch: a quota band above the Claude Code prompt. Antigravity, Claude, ChatGPT and GLM quotas and the DeepSeek balance at a glance." width="820">
+</p>
 
-Claude Code istem satırının üstünde küçük, kullanışlı bir kota bandı. / A small, handy quota band above the Claude Code prompt.
+<h3 align="center">Every AI quota you pay for, one glance above the prompt.</h3>
 
-[Türkçe](#türkçe) | [English](#english)
+<p align="center">
+  A thin band above the Claude Code prompt shows your Antigravity, Claude, ChatGPT (Codex) and GLM quotas and your DeepSeek balance. It refreshes itself every 5 minutes; <code>/kota</code> refreshes at once and prints the details.
+</p>
 
-## Türkçe
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.2.12-blue.svg" alt="Version 0.2.12">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/tested%20on-Windows-lightgrey.svg" alt="Tested on Windows">
+</p>
 
-**claude-quota-watch**, Claude Code'un istem kutusunun hemen üstüne ince bir bant ekler: abonelik kotalarınızı ve API bakiyenizi tek bakışta gösterir. Bant 5 dakikada bir kendiliğinden yenilenir; `/kota` komutu hemen yeniler ve ayrıntıyı yazar.
+<p align="center">
+  <b>English</b> · <a href="README.tr.md">Türkçe</a>
+</p>
 
-### Ne gösterir?
+---
 
-Solda **abonelik havuzları**, sağda **kullandıkça öde API hesabı** durur:
+<p align="center">
+  <img src="assets/band-wide.svg" alt="The band in the desktop app, wide layout: AGY, Claude, GPT and GLM with session and week percentages and bars, DeepSeek balance at the right end" width="820">
+</p>
 
-| Havuz | Renk | Kaynak | Gösterdiği |
-| --- | --- | --- | --- |
-| **AGY** | mavi `#4285F4` | Antigravity (Gemini) | `oturum` ve `hafta`, kullanılan % |
-| **Claude** | `#D97757` | Claude planı | `oturum` ve `hafta`, kullanılan % |
-| **GPT** | yeşil `#10A37F` | ChatGPT / Codex | `oturum` ve `hafta`, kullanılan % |
-| **GLM** | beyaz | Z.ai GLM Coding Plan | `oturum` ve `hafta`, kullanılan % |
-| **DeepSeek** | `#4D6BFE` | DeepSeek API (sağ uçta) | kalan bakiye (tutar) |
+<p align="center"><sub>Wide layout in the desktop app. The figures are examples; <code>hafta %90</code> is above 85%, so it is drawn in the warning color.</sub></p>
 
-Masaüstü uygulamasında bu renkler çubukların dolgu rengidir (çubuğu olmayan DeepSeek'te tutarın rengidir).
+## Why quota-watch?
 
-- `oturum` 5 saatlik, `hafta` haftalık penceredir. Rakam **kullanılan** yüzdedir: `oturum %24`, pencerenin %24'ünün kullanıldığı anlamına gelir. Etiketler Türkçedir.
-- AGY için bantta Antigravity'nin Gemini grubu görünür (`/kota`'da "Neon" adıyla geçer); diğer Antigravity grupları yalnızca `/kota`'dadır.
-- Masaüstü uygulamasında her rakamın hemen altına ince, yuvarlak uçlu bir çubuk çizilir (soluk zemin, havuzun renginde dolgu). Terminalde çubuk yoktur, yalnızca metin görünür.
-- **Uyarı:** bir pencere **%85 ve üzerine** çıkınca rakam uyarı rengine (kalın), çubuk kırmızıya (`#E5484D`) döner. DeepSeek tutarı, bakiye **1'in altına** düşünce (gösterilen para biriminde) ya da DeepSeek hesabın çağrıları karşılayamadığını bildirince uyarı rengine döner.
-- DeepSeek yüzde değil tutar gösterir: USD bakiyesi (yoksa elde tutulan ilk para birimi), örneğin `$4.20`; yalnızca Çin hesabı varsa `¥30.00`.
-- **Yenileme:** 5 dakikada bir. Havuzlar birbirini beklemez; yanıt vermeyen bir kaynak kısa sürede bırakılır. Claude planı ayrıca, bir plan penceresi değiştikçe Claude Code'un bildirimiyle (ek süreç çalıştırmadan) güncellenir.
+- **Five accounts, one row.** Antigravity, the Claude plan, ChatGPT (Codex) and GLM show their 5-hour and weekly windows; DeepSeek shows the balance left. No dashboards to open.
+- **It warns before you hit a wall.** A window at 85% or more turns red; a DeepSeek balance below 1 turns to the warning color.
+- **Your keys stay out of it.** The band and `/kota` never see a key. Only the GLM and DeepSeek helper scripts read one, send it only to their own provider, and never print or store it.
+- **One pool failing never hides the others.** Each source is read on its own; a slow or broken one keeps its last good figures and is given up on quickly.
 
-**Hangi havuz ne zaman görünür?**
+## Install
 
-- **GLM ve DeepSeek:** yalnızca anahtarınız tanımlıysa görünür; tanımlı değilse bantta da `/kota` çıktısında da hiç yer almaz.
-- **Claude:** yalnızca plan limitleri bildirilen bir abonelikte görünür.
-- **AGY ve GPT:** `agy` ya da `codex` çalıştırılamazsa havuzun adı `okunamadı` diye uyarı renginde görünür.
-- Bir okuma başarısız olursa havuzun son iyi değerleri italik (masaüstünde gri çubukla) kalır; hiç değer yoksa adı `okunamadı` diye görünür. Bir havuzun sorunu diğerlerini etkilemez.
-
-### Düzenler (bant genişliğine göre)
-
-Bant, kendisine verilen genişliğe göre üç düzenden birini seçer. Genişlik, Claude Code'un bant için bildirdiği `bodyColumns` değeridir (sütun, yani hücre). **Hiçbirinde bilgi azalmaz:** her abonelik havuzu `oturum %N` ve `hafta %N` değerlerini yine gösterir, değişen yalnızca çizimdir.
-
-| Düzen | Bant genişliği | Çizim |
-| --- | --- | --- |
-| **Geniş** | 144 sütun ve üzeri (masaüstünde ≈ 1150 px) | tek satır, uygulamanın kendi yazı boyutu, 72 px çubuklar |
-| **Orta** | 108 - 143 sütun (masaüstünde ≈ 860 px'ten) | aynı tek satır, daha küçük yazı (`footnote`), 56 px çubuklar, en küçük boşluklar |
-| **Dar** | 108 sütunun altı | kompakt düzen: havuz başına bir blok, pencereler alt alta, en küçük yazı (`caption`), 56 px çubuklar |
-
-Genişlik ölçülemediyse (yok ya da 0) bant geniş sayılır. Masaüstünde bir hücre, yazının bir karakteri kadar sayılır ve yaklaşık 8 px varsayılır (144 ≈ 1150 px, 108 ≈ 860 px). Bu bir varsayımdır ve bandın sütunu pencereden biraz dardır; seçilen düzen beklediğinizden farklıysa `/kota`'nın son satırındaki sayıyı bildirin. Aşağıdaki örneklerdeki rakamlar yalnızca örnektir.
-
-**Geniş:** tek satır; abonelik havuzları başta, API grubu (DeepSeek) en sağ uçta. Masaüstünde her rakamın altında çubuk vardır (burada `━` ile gösterildi); terminalde yoktur.
-
-```
-AGY  oturum %11  hafta %59  |  Claude  oturum %24  hafta %90  |  GPT  oturum %3  hafta %22  |  GLM  oturum %12  hafta %40        DeepSeek  $4.20
-     ━─────────  ━━━━━────             ━━────────  ━━━━━━━━─          ━────────  ━━───────          ━─────────  ━━━━─────
-```
-
-Örnekte `hafta %90`, %85'in üzerinde olduğundan uyarı renginde çizilirdi.
-
-**Orta:** aynı tek satır, daha küçük yazı ve daha dar boşluklarla. Masaüstünde her rakamın altında yine çubuk vardır (56 px; burada çizilmedi).
-
-```
-AGY oturum %11 hafta %59 | Claude oturum %24 hafta %90 | GPT oturum %3 hafta %22 | GLM oturum %12 hafta %40       DeepSeek $4.20
-```
-
-**Dar:** kompakt düzen. Her abonelik havuzu bir bloktur: adı solda, pencereleri sağında alt alta (üstte `oturum`, altta `hafta`). Bloklar bandın **ortasından** başlayarak tek sırada yerleşir; bant genişledikçe yalnızca iki yandaki boş yer büyür. Örnekte GLM yalnızca oturum penceresi bildiriyor, bu yüzden DeepSeek onun boş ikinci satırına, havuz adının sol kenarından başlayarak yazılmıştır:
-
-```
-AGY oturum %11 │ Claude oturum %24 │ GPT oturum %3 │ GLM oturum %12
-    hafta %59  │        hafta %90  │     hafta %22 │ DeepSeek $4.20
-```
-
-- Masaüstünde havuz adları iki pencerenin ortasındadır (burada ilk satırda gösterildi), her rakamın altında 56 px'lik çubuk ve bloklar arasında ince bir `│` çizgisi vardır. Terminalde çubuk ve çizgi yoktur, bloklar iki sütun arayla durur.
-- API bakiyesi sağ alt köşeyi alır: son abonelik havuzu **tek pencere** bildiriyorsa (örneğin yalnızca oturum penceresi olan GLM Lite) DeepSeek o havuzun boş ikinci satırına yazılır; bakiye bir pencere olmadığından çubuğu yoktur. Aksi halde (son havuzun iki penceresi varsa, hiç penceresi yoksa ya da hiç abonelik havuzu yoksa) API hesapları satırın sonunda ayrı bir blok olur (alt alta, sağa hizalı).
-- Terminalde tek yazı boyutu vardır ve çubuk çizilmez; bu yüzden geniş ve orta düzen orada aynı görünür.
-- Hiçbir şey kesilmez: yine de sığmayan havuz ya da blok bölünmeden alt satıra geçer (bu bir düzen değil, güvenlik ağıdır).
-
-### `/kota` komutu
-
-`/kota` kotaları **hemen yeniler** (5 dakikayı beklemez) ve ayrıntıyı yazar:
-
-- her havuzun tüm pencereleri ve **sıfırlanma zamanları**, yerel saatle (oturum için `14:00`, haftalık için `Salı 12:13`); uyarı durumundaki satırların sonunda `!` (pencere %85 ve üzerinde, DeepSeek bakiyesi 1'in altında);
-- bantta yer almayan **ek pencereler:** Claude planının modele özel haftalık pencereleri (örneğin Sonnet) ve harcama limiti, Antigravity'nin Gemini dışındaki grupları (örneğin "Claude and GPT models"), standart olmayan pencere uzunlukları;
-- DeepSeek'in her para birimindeki bakiyesi;
-- bir okuma başarısızsa nedeni (örneğin `http 401`, `timeout`) ve son başarılı okumanın saati;
-- **son satır:** bandın en son çizildiği genişlik ve seçilen düzen, örneğin `Şerit genişliği: 110 sütun (medium)` (parantez içi `wide`, `medium` ya da `narrow`; genişlik hiç ölçülmediyse `Şerit genişliği: ölçülmedi`). Düzen eşiklerini ayarlamak ya da bir sorunu bildirmek için bu sayıyı kullanın.
-
-Kısaltılmış örnek çıktı:
-
-```
-Antigravity · Gemini (Neon)
-  Neon · oturum: kullanılan %11 · Sıfırlanma: 14:00
-  Neon · hafta: kullanılan %59 · Sıfırlanma: Salı 12:13
-Claude planı
-  Mevcut oturum: kullanılan %24 · Sıfırlanma: 14:00
-  Bu hafta: kullanılan %90 · Sıfırlanma: Pazar 00:00 !
-  Sonnet: kullanılan %35 · Sıfırlanma: Pazar 00:00
-DeepSeek (API bakiyesi)
-  Bakiye (USD): $4.20
-Son güncelleme 10:42
-Şerit genişliği: 110 sütun (medium)
-```
-
-### Gereksinimler (havuz başına)
-
-Claude Code'un eklenti ve hooks modülü destekleyen güncel bir sürümü (terminal ya da masaüstü uygulaması) gerekir. Havuzlar birbirinden bağımsızdır; istediklerinizi kurun.
-
-- **AGY:** Antigravity CLI (`agy`) `PATH`'te olmalı ve oturumu açık olmalı (`agy usage --json` terminalde çalışmalı). Windows'ta `PATH`'te bulunamazsa `%LOCALAPPDATA%\agy\bin\agy.exe` denenir.
-- **Claude:** ek kurulum yok. Plan limitleri bildirilen bir Claude aboneliği yeterlidir; API anahtarıyla kullanımda bu havuz görünmez.
-- **GPT:** ChatGPT hesabınızla oturum açılmış Codex CLI (`codex`) ve `PATH`'te Node.js (`node`).
-- **GLM:** bir GLM Coding Plan anahtarı ve Node.js 18 ya da üstü (yardımcı betik yerleşik `fetch` kullanır). Anahtar, bulunan ilk yerden okunur: `ZAI_API_KEY` ortam değişkeni, `GLM_API_KEY` ortam değişkeni, ya da `chelper auth` (`@z_ai/coding-helper`) ile `~/.chelper/config.yaml` dosyasına kaydedilmiş anahtar.
-- **DeepSeek:** `DEEPSEEK_API_KEY` ortam değişkeni ve Node.js 18 ya da üstü.
-
-**GLM sunucusu:** sorgu global plan için `api.z.ai`'ye, Çin planı için `open.bigmodel.cn`'e gider. `ANTHROPIC_BASE_URL` bu ikisinden birini gösteriyorsa o seçilir; yoksa chelper'in kaydettiği plan belirler (`glm_coding_plan_china` Çin sunucusudur); ikisi de yoksa global sunucu kullanılır.
-
-**Anahtarı güvenle tanımlama (Windows, PowerShell).** Anahtar yazarken maskelenir; komut satırına, komut geçmişine ya da bir dosyaya girmez:
-
-```powershell
-$k = Read-Host 'DeepSeek API key' -AsSecureString; [Environment]::SetEnvironmentVariable('DEEPSEEK_API_KEY', [Net.NetworkCredential]::new('', $k).Password, 'User')
-```
-
-GLM için `DEEPSEEK_API_KEY` yerine `ZAI_API_KEY` yazın. Bu, `setx` gibi bir kullanıcı ortam değişkeni oluşturur; anahtar kullanıcı ortam değişkenlerinizde düz metin olarak saklanır. **Anahtarınızı hiçbir sohbete, issue'ya, pull request'e ya da ekran görüntüsüne yapıştırmayın;** bir yere sızdıysa sağlayıcının panelinden hemen yenileyin.
-
-Ortam değişkenleri Claude Code'un kendi ortamından okunur. Windows'ta Claude Code açıkken kaydettiğiniz bir kullanıcı değişkeni o ortamda yer almaz; bu yüzden ortamda bulunamayan anahtar kayıt defterinden (`HKCU\Environment`) okunur ve havuz **yeniden başlatmadan** bir sonraki yenilemede (en geç 5 dakika; `/kota` ile hemen) görünür. Sistem düzeyindeki değişkenlerde ve Windows dışı sistemlerde değişkeni, Claude Code'u başlattığınız ortamda tanımlayın ve Claude Code'u yeniden başlatın.
-
-Windows'ta geliştirilip denendi. macOS ve Linux'ta programların yolları ortama göre çözülür, ancak bu sistemlerde ayrıca doğrulanmadı.
-
-**Sorun giderme**
-
-- **AGY okunamadı:** terminalde `agy usage --json` çalışıyor mu? `agy` `PATH`'te ve oturum açık mı?
-- **GPT okunamadı:** `node --version` ve `codex` çalışıyor mu? Codex'e ChatGPT hesabınızla giriş yapılmış mı?
-- **Claude görünmüyor:** hesap bir abonelik değilse plan limitleri bildirilmez; bu normaldir.
-- **GLM ya da DeepSeek görünmüyor:** anahtar bulunamadı demektir. Değişkenin adı (`ZAI_API_KEY`, `GLM_API_KEY`, `DEEPSEEK_API_KEY`) ve yukarıdaki notlar doğru mu?
-- **GLM ya da DeepSeek okunamadı:** anahtar var ama sorgu başarısız. Nedeni `/kota` yazar: `http 401` anahtarın reddedildiğini (GLM'de yanlış sunucu da olabilir: Çin planı anahtarı için `chelper auth glm_coding_plan_china <anahtar>` ya da `ANTHROPIC_BASE_URL`), `timeout` ya da `network` bağlantı sorununu gösterir.
-
-### Gizlilik ve ağ
-
-Eklenti yalnızca aşağıdakileri çalıştırır. Kendi başına ağ isteği yapan tek parça, anahtarınız tanımlıysa GLM ve DeepSeek yardımcı betikleridir.
-
-| Havuz | Çalışan | Ağ isteği |
-| --- | --- | --- |
-| AGY | `agy usage --json` | eklenti yapmaz (`agy` kendi işini yapar) |
-| Claude | Claude Code'un kendi kullanım verisi (ayrı süreç yok) | yok |
-| GPT | `node <eklenti klasörü>/bin/codex-usage.mjs`: `codex app-server`'ı kısa süreliğine başlatır, `account/rateLimits/read` ister, yanıtı alınca başlattığı süreçleri sonlandırır | eklenti yapmaz (Codex kendi işini yapar) |
-| GLM | `node <eklenti klasörü>/bin/glm-usage.mjs` | `GET https://api.z.ai/api/monitor/usage/quota/limit` (Çin planında `open.bigmodel.cn`) |
-| DeepSeek | `node <eklenti klasörü>/bin/deepseek-usage.mjs` | `GET https://api.deepseek.com/user/balance` |
-
-- Codex yardımcısı istem göndermez ve kota harcamaz; Codex kimlik bilgilerini eklenti okumaz (oturumu Codex'in kendisi yönetir).
-- Anahtar yalnızca kendi sağlayıcısına, `Authorization` başlığında gider; adrese ya da komut satırına konmaz. Yönlendirmeler (redirect) reddedilir, yani anahtar başka bir adrese iletilemez. İstekler 10 sn'de zaman aşımına uğrar. `plugin.json` yalnızca şu üç sunucuya ağ izni bildirir: `api.deepseek.com`, `api.z.ai`, `open.bigmodel.cn`.
-- Anahtarı bant ve `/kota` kodu hiç görmez. Yardımcı betikler onu ekrana yazmaz, günlüğe ya da dosyaya kaydetmez; yalnızca tek satırlık bir JSON yazarlar: yüzdeler, tutarlar, sıfırlanma zamanları ve `http 401`, `timeout` gibi kısa hata sözcükleri. Eklentinin sakladığı tek şey bu son okumalardır (Claude Code'un eklenti durumunda); anahtar saklanmaz.
-- Anahtar şu sırayla aranır: yardımcının ortamı; yalnızca Windows'ta, ortamda yoksa, `reg.exe query HKCU\Environment /v <DEĞİŞKEN>` ile yalnızca o kullanıcı değişkeni; GLM için ayrıca `~/.chelper/config.yaml` (yalnızca `api_key` ve `plan` satırları).
-- Anahtarı tanımlı olmayan havuz için hiçbir ağ isteği yapılmaz.
-
-### Kurulum
-
-Terminal oturumunun istem satırında:
+At the prompt of a terminal session:
 
 ```
 /plugin install quota-watch --marketplace hytztrk-ux/claude-quota-watch
 ```
 
-Bir kabuktan (shell):
+From a shell:
 
 ```
 claude plugin install quota-watch --marketplace hytztrk-ux/claude-quota-watch
 ```
 
-Masaüstü uygulamasında: istem kutusunun yanındaki **+** düğmesine tıklayın, sonra **Plugins**, **Add marketplace** ile `hytztrk-ux/claude-quota-watch` adresini ekleyin, ardından **Add plugin**.
+In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `hytztrk-ux/claude-quota-watch`, then Add plugin.
 
-Terminalde önce `Add marketplace?` sorusu gelir, `y` ile yanıtlayın; sonra kapsamı (scope) seçin (en üstteki `user`, Enter ile). Kurulum bitince eklenti etkinleşir.
+In a terminal you are first asked `Add marketplace?`: answer `y`, then choose a scope (`user` is listed first; press Enter).
 
-Güncelleme (uygulanması için Claude Code'u yeniden başlatın): `claude plugin update quota-watch@claude-quota-watch`. Kaldırma: `claude plugin uninstall quota-watch@claude-quota-watch`.
+Update (restart Claude Code to apply it): `claude plugin update quota-watch@claude-quota-watch`. Uninstall: `claude plugin uninstall quota-watch@claude-quota-watch`.
 
-### Geliştirme
-
-```
-claude plugin validate .
-claude plugin test .
-```
-
-`validate` manifestleri denetler; `test`, klasördeki `*.test.ts` ve `*.test.tsx` dosyalarını (burada `hooks/register.test.tsx`) eklentinin kancalarının çalıştığına benzer bir ortamda çalıştırır.
-
-- `.claude-plugin/plugin.json`: eklenti bildirimi (ad, sürüm, ağ izni verilen sunucular)
-- `.claude-plugin/marketplace.json`: `claude-quota-watch` marketplace girdisi
-- `hooks/hooks.json`: `register.tsx` modülünü yükler
-- `hooks/register.tsx`: bant, `/kota` komutu ve yenileme
-- `hooks/quota.ts`: çıktı çözümleyiciler, metin biçimleri ve genişlik eşikleri (`WIDE_COLUMNS = 144`, `MEDIUM_COLUMNS = 108`)
-- `hooks/register.test.tsx`: testler
-- `bin/codex-usage.mjs`: Codex'ten ChatGPT limitlerini sorar
-- `bin/glm-usage.mjs`: Z.ai'den GLM Coding Plan limitlerini sorar (anahtarı kendisi okur)
-- `bin/deepseek-usage.mjs`: DeepSeek bakiyesini sorar (anahtarı kendisi okur)
-- `lib/frames.mjs`: Codex'in JSON-RPC satır çözümleyicisi
-- `lib/glm.mjs`, `lib/deepseek.mjs`: GLM ve DeepSeek yanıtlarını çözen saf işlevler (G/Ç yok; testler de bunları yükler)
-- `lib/readkey.mjs`: iki betiğin ortak anahtar okuyucusu (ortam, Windows'ta kayıt defteri); `lib/regenv.mjs`: `reg query` çıktısını çözen saf işlev
-- `lib/*.d.mts`, `types/index.d.ts`: tür bildirimleri
-
-### Katkı ve lisans
-
-Katkılar memnuniyetle karşılanır: issue açabilir ya da pull request gönderebilirsiniz. Göndermeden önce `claude plugin validate .` ve `claude plugin test .` komutlarını çalıştırın. Düzenle ilgili bir sorun bildirirken `/kota`'nın son satırını ekleyin; anahtarlarınızı ya da hesap bilgilerinizi hiçbir zaman paylaşmayın.
-
-Lisans **MIT**: kodu herkes kullanabilir, değiştirebilir ve yeniden dağıtabilir. Ayrıntı için [LICENSE](LICENSE).
-
-## English
-
-**claude-quota-watch** adds a thin band right above the Claude Code prompt: your subscription quotas and your API balance at a glance. The band refreshes itself every 5 minutes; the `/kota` command refreshes at once and prints the details.
-
-### What it shows
+## What it shows
 
 **Subscription pools** on the left, the **pay-as-you-go API account** on the right:
 
@@ -232,7 +82,37 @@ In the desktop app these colors fill the bars (for DeepSeek, which has no bar, t
 - **AGY and GPT:** if `agy` or `codex` cannot be run, the pool's name is shown as `okunamadı` ("unavailable") in the warning color.
 - When a read fails, the pool's last good figures stay in italics (with a grey bar on the desktop); with no figures at all its name shows as `okunamadı`. One pool failing never affects the others.
 
-### Layouts (by band width)
+## The `/kota` command
+
+`/kota` **refreshes at once** (it does not wait for the 5 minutes) and prints the details:
+
+- every window of every pool with its **reset time**, in local time (`14:00` for a session, `Salı 12:13` for a weekly window); a `!` ends each line in the warning state (a window at 85% or more, a DeepSeek balance below 1);
+- the **extra windows** the band leaves out: the Claude plan's model-specific weekly windows (for example Sonnet) and its spend limit, Antigravity's non-Gemini groups (for example "Claude and GPT models"), and windows of non-standard length;
+- DeepSeek's balance in every currency it holds;
+- the reason a read failed (for example `http 401`, `timeout`) and the time of the last good read;
+- **the last line:** the width the band was last drawn at and the layout it picked, for example `Şerit genişliği: 110 sütun (medium)` ("band width: 110 columns"; the word in parentheses is `wide`, `medium` or `narrow`; `Şerit genişliği: ölçülmedi` when no width was ever given). Use this number to tune the layout thresholds or to report a problem.
+
+A shortened sample (the labels are Turkish):
+
+```
+Antigravity · Gemini (Neon)
+  Neon · oturum: kullanılan %11 · Sıfırlanma: 14:00
+  Neon · hafta: kullanılan %59 · Sıfırlanma: Salı 12:13
+Claude planı
+  Mevcut oturum: kullanılan %24 · Sıfırlanma: 14:00
+  Bu hafta: kullanılan %90 · Sıfırlanma: Pazar 00:00 !
+  Sonnet: kullanılan %35 · Sıfırlanma: Pazar 00:00
+DeepSeek (API bakiyesi)
+  Bakiye (USD): $4.20
+Son güncelleme 10:42
+Şerit genişliği: 110 sütun (medium)
+```
+
+---
+
+<details>
+<summary><b>Layouts (by band width)</b></summary>
+<br>
 
 The band picks one of three layouts from the width it is given: Claude Code's `bodyColumns` value for the band (columns, i.e. cells). **None of them tells less:** every subscription pool still shows `oturum %N` and `hafta %N`; only the drawing changes.
 
@@ -271,33 +151,11 @@ AGY oturum %11 │ Claude oturum %24 │ GPT oturum %3 │ GLM oturum %12
 - The terminal has a single text size and no bars, so wide and medium look the same there.
 - Nothing is ever cut off: a pool or block that still does not fit moves to the next line whole (a safety net, not a layout).
 
-### The `/kota` command
+</details>
 
-`/kota` **refreshes at once** (it does not wait for the 5 minutes) and prints the details:
-
-- every window of every pool with its **reset time**, in local time (`14:00` for a session, `Salı 12:13` for a weekly window); a `!` ends each line in the warning state (a window at 85% or more, a DeepSeek balance below 1);
-- the **extra windows** the band leaves out: the Claude plan's model-specific weekly windows (for example Sonnet) and its spend limit, Antigravity's non-Gemini groups (for example "Claude and GPT models"), and windows of non-standard length;
-- DeepSeek's balance in every currency it holds;
-- the reason a read failed (for example `http 401`, `timeout`) and the time of the last good read;
-- **the last line:** the width the band was last drawn at and the layout it picked, for example `Şerit genişliği: 110 sütun (medium)` ("band width: 110 columns"; the word in parentheses is `wide`, `medium` or `narrow`; `Şerit genişliği: ölçülmedi` when no width was ever given). Use this number to tune the layout thresholds or to report a problem.
-
-A shortened sample (the labels are Turkish):
-
-```
-Antigravity · Gemini (Neon)
-  Neon · oturum: kullanılan %11 · Sıfırlanma: 14:00
-  Neon · hafta: kullanılan %59 · Sıfırlanma: Salı 12:13
-Claude planı
-  Mevcut oturum: kullanılan %24 · Sıfırlanma: 14:00
-  Bu hafta: kullanılan %90 · Sıfırlanma: Pazar 00:00 !
-  Sonnet: kullanılan %35 · Sıfırlanma: Pazar 00:00
-DeepSeek (API bakiyesi)
-  Bakiye (USD): $4.20
-Son güncelleme 10:42
-Şerit genişliği: 110 sütun (medium)
-```
-
-### Requirements (per pool)
+<details>
+<summary><b>Requirements (per pool) and troubleshooting</b></summary>
+<br>
 
 You need a current Claude Code with plugin hooks-module support (terminal or desktop app). The pools are independent; set up the ones you want.
 
@@ -329,7 +187,11 @@ Developed and tested on Windows. On macOS and Linux the program paths are resolv
 - **GLM or DeepSeek is missing:** no key was found. Is the variable name right (`ZAI_API_KEY`, `GLM_API_KEY`, `DEEPSEEK_API_KEY`), and do the notes above apply?
 - **GLM or DeepSeek okunamadı:** a key exists but the query failed. `/kota` gives the reason: `http 401` means the key was rejected (for GLM it can also be the wrong host: for a China-plan key use `chelper auth glm_coding_plan_china <key>` or `ANTHROPIC_BASE_URL`), `timeout` or `network` a connection problem.
 
-### Privacy and network
+</details>
+
+<details>
+<summary><b>Privacy and network</b></summary>
+<br>
 
 The plugin runs only the following. The only parts that make a network request of their own are the GLM and DeepSeek helper scripts, and only when your key is set.
 
@@ -347,27 +209,11 @@ The plugin runs only the following. The only parts that make a network request o
 - A key is looked for in this order: the helper's environment; on Windows only, when it is not there, that one user variable via `reg.exe query HKCU\Environment /v <VARIABLE>`; for GLM also `~/.chelper/config.yaml` (only its `api_key` and `plan` lines).
 - A pool with no key makes no request at all.
 
-### Install
+</details>
 
-At the prompt of a terminal session:
-
-```
-/plugin install quota-watch --marketplace hytztrk-ux/claude-quota-watch
-```
-
-From a shell:
-
-```
-claude plugin install quota-watch --marketplace hytztrk-ux/claude-quota-watch
-```
-
-In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `hytztrk-ux/claude-quota-watch`, then Add plugin.
-
-In a terminal you are first asked `Add marketplace?`: answer `y`, then choose a scope (`user` is listed first; press Enter).
-
-Update (restart Claude Code to apply it): `claude plugin update quota-watch@claude-quota-watch`. Uninstall: `claude plugin uninstall quota-watch@claude-quota-watch`.
-
-### Development
+<details>
+<summary><b>Development</b></summary>
+<br>
 
 ```
 claude plugin validate .
@@ -376,22 +222,35 @@ claude plugin test .
 
 `validate` checks the manifests; `test` runs every `*.test.ts` and `*.test.tsx` under the folder (here `hooks/register.test.tsx`) in an environment like the one the plugin's hooks run in.
 
-- `.claude-plugin/plugin.json`: the plugin manifest (name, version, hosts allowed network access)
-- `.claude-plugin/marketplace.json`: the `claude-quota-watch` marketplace entry
-- `hooks/hooks.json`: loads the `register.tsx` module
-- `hooks/register.tsx`: the band, the `/kota` command and the refresh
-- `hooks/quota.ts`: output parsers, text formats and the width thresholds (`WIDE_COLUMNS = 144`, `MEDIUM_COLUMNS = 108`)
-- `hooks/register.test.tsx`: the tests
-- `bin/codex-usage.mjs`: asks Codex for the ChatGPT limits
-- `bin/glm-usage.mjs`: asks Z.ai for the GLM Coding Plan limits (reads the key itself)
-- `bin/deepseek-usage.mjs`: asks DeepSeek for the balance (reads the key itself)
-- `lib/frames.mjs`: the JSON-RPC line reader for Codex
-- `lib/glm.mjs`, `lib/deepseek.mjs`: pure functions that read the GLM and DeepSeek replies (no I/O; the tests load them too)
-- `lib/readkey.mjs`: the key reader both scripts share (environment, then on Windows the registry); `lib/regenv.mjs`: the pure function that reads `reg query` output
-- `lib/*.d.mts`, `types/index.d.ts`: type declarations
+```
+.claude-plugin/plugin.json       the plugin manifest (name, version, hosts allowed network access)
+.claude-plugin/marketplace.json  the claude-quota-watch marketplace entry
+hooks/hooks.json                 loads the register.tsx module
+hooks/register.tsx               the band, the /kota command and the refresh
+hooks/quota.ts                   output parsers, text formats and the width thresholds
+                                 (WIDE_COLUMNS = 144, MEDIUM_COLUMNS = 108)
+hooks/register.test.tsx          the tests
+bin/codex-usage.mjs              asks Codex for the ChatGPT limits
+bin/glm-usage.mjs                asks Z.ai for the GLM Coding Plan limits (reads the key itself)
+bin/deepseek-usage.mjs           asks DeepSeek for the balance (reads the key itself)
+lib/frames.mjs                   the JSON-RPC line reader for Codex
+lib/glm.mjs, lib/deepseek.mjs    pure functions that read the GLM and DeepSeek replies
+                                 (no I/O; the tests load them too)
+lib/readkey.mjs                  the key reader both scripts share (environment, then on Windows the registry)
+lib/regenv.mjs                   the pure function that reads reg query output
+lib/*.d.mts, types/index.d.ts    type declarations
+```
 
-### Contributing and license
+</details>
+
+---
+
+## Contributing and license
 
 Contributions are welcome: open an issue or send a pull request. Before sending one, run `claude plugin validate .` and `claude plugin test .`. When reporting a layout problem, include the last line of `/kota`; never share your keys or account details.
 
-The license is **MIT**: anyone may use, modify and redistribute the code. See [LICENSE](LICENSE).
+[MIT](LICENSE): anyone may use, modify and redistribute the code.
+
+---
+
+<p align="center"><sub>Built and maintained at <a href="https://nexnexus.com">NEXNEXUS</a>.</sub></p>

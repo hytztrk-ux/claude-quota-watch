@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="t d">
+  <title id="t">claude-quota-watch</title>
+  <desc id="d">claude-quota-watch: a quota band above the Claude Code prompt. Antigravity, Claude, ChatGPT and GLM quotas and the DeepSeek balance at a glance.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14181f"/>
+      <stop offset="1" stop-color="#22262f"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="20" fill="url(#bg)"/>
+  <g transform="translate(64 52)">
+    <!-- the mark: a gauge window with five quota bars -->
+    <rect x="0" y="0" width="148" height="136" rx="16" fill="#2a2f39" stroke="#3a414e" stroke-width="2"/>
+    <circle cx="20" cy="18" r="4" fill="#e5484d"/>
+    <circle cx="34" cy="18" r="4" fill="#d9a441"/>
+    <circle cx="48" cy="18" r="4" fill="#3fa36f"/>
+    <g stroke-linecap="round" stroke-width="9">
+      <line x1="22" y1="44"  x2="126" y2="44"  stroke="#3a414e"/><line x1="22" y1="44"  x2="58"  y2="44"  stroke="#4285F4"/>
+      <line x1="22" y1="64"  x2="126" y2="64"  stroke="#3a414e"/><line x1="22" y1="64"  x2="114" y2="64"  stroke="#D97757"/>
+      <line x1="22" y1="84"  x2="126" y2="84"  stroke="#3a414e"/><line x1="22" y1="84"  x2="44"  y2="84"  stroke="#10A37F"/>
+      <line x1="22" y1="104" x2="126" y2="104" stroke="#3a414e"/><line x1="22" y1="104" x2="70"  y2="104" stroke="#f1f4f8"/>
+    </g>
+    <text x="22" y="128" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#4D6BFE">$4.20</text>
+  </g>
+  <text x="256" y="112" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#f1f4f8" letter-spacing="-1">claude-quota-watch</text>
+  <text x="258" y="150" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#a3adba">Every AI quota you pay for, one glance above the prompt.</text>
+  <text x="258" y="186" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#a3adba" opacity="0.8" letter-spacing="1.6">ANTIGRAVITY · CLAUDE · CHATGPT · GLM · DEEPSEEK</text>
+</svg>
